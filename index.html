@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffdf9">
+  <meta name="description" content="Coffee Space Baku — qəhvə, soyuq içkilər və desertlər.">
+  <title>Coffee Space Baku</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --milk:#fffefa; --cream:#ffffff; --latte:#f5eee5; --caramel:#c9a47e;
+      --coffee:#80634d; --espresso:#49382d; --muted:#9a8878; --line:rgba(128,99,77,.12);
+      --white:#ffffff; --shadow:0 18px 50px rgba(112,83,58,.055); --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--milk);color:var(--espresso);font-family:"DM Sans",sans-serif}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit;cursor:pointer}
+    img{display:block;max-width:100%}
+    .container{width:min(1180px,calc(100% - 40px));margin:auto}
+    .announcement{background:#f7f1e9;color:#80634d;text-align:center;padding:9px 16px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,254,250,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;min-width:max-content}
+    .brand-mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#f5eee5;color:#80634d;font-family:"Playfair Display",serif;font-size:22px}
+    .brand-name{font-family:"Playfair Display",serif;font-size:19px;line-height:1.05;letter-spacing:.01em}
+    .brand-name small{display:block;font:600 9px "DM Sans",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+    .nav-links{display:flex;align-items:center;gap:27px;font-size:13px;font-weight:600;color:#624b3d}
+    .nav-links a{transition:color .2s}.nav-links a:hover{color:var(--caramel)}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .lang-select{border:1px solid var(--line);background:transparent;color:var(--coffee);padding:10px 12px;border-radius:999px;font-size:12px;font-weight:700}
+    .cart-button,.menu-toggle{border:0;background:var(--coffee);color:var(--cream);border-radius:999px;padding:11px 16px;font-size:12px;font-weight:700}
+    .cart-count{display:inline-grid;place-items:center;background:var(--latte);color:var(--espresso);width:19px;height:19px;border-radius:50%;margin-left:5px;font-size:10px}
+    .menu-toggle{display:none}
+    .hero{padding:38px 0 72px}
+    .hero-card{min-height:550px;border-radius:32px;overflow:hidden;position:relative;background:#e9dfd2 url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=2000&q=88") center/cover}
+    .hero-card:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(61,43,31,.66) 0%,rgba(61,43,31,.34) 52%,rgba(61,43,31,.04) 100%)}
+    .hero-content{position:relative;z-index:1;max-width:610px;padding:82px 7%;color:#fff8ee;animation:rise .8s ease both}
+    .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#f4dfc3}
+    h1,h2,h3,p{margin-top:0}
+    h1{font:600 clamp(46px,7vw,82px)/.99 "Playfair Display",serif;letter-spacing:-.04em;margin:20px 0}
+    .hero-content p{max-width:440px;color:#f1e4d6;line-height:1.8;font-size:15px}
+    .hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .button{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:14px 22px;font-size:12px;font-weight:700;border:1px solid transparent;transition:transform .2s,background .2s}
+    .button:hover{transform:translateY(-2px)}
+    .button-light{background:var(--milk);color:var(--espresso)}
+    .button-outline{border-color:rgba(255,255,255,.55);color:white;background:transparent}
+    .hero-note{position:absolute;right:34px;bottom:30px;color:#fff4e7;font-size:11px;letter-spacing:.16em;text-transform:uppercase;z-index:1}
+    .intro{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;padding:10px 0 90px}
+    .intro-image{height:390px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+    .intro-image img{width:100%;height:100%;object-fit:cover}
+    .section-kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--caramel);font-weight:700;margin-bottom:13px}
+    h2{font:600 clamp(32px,4vw,48px)/1.08 "Playfair Display",serif;letter-spacing:-.025em;color:var(--coffee);margin-bottom:18px}
+    .intro-copy p,.section-copy{color:var(--muted);line-height:1.85;font-size:14px}
+    .text-link{display:inline-flex;gap:10px;align-items:center;margin-top:14px;font-weight:700;font-size:12px;color:var(--coffee);border-bottom:1px solid var(--caramel);padding-bottom:7px}
+    .menu-section{padding:82px 0;background:var(--cream)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:30px}
+    .section-head p{max-width:440px;margin-bottom:5px}
+    .filters{display:flex;gap:9px;flex-wrap:wrap;margin:28px 0 30px}
+    .filter{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:10px 16px;font-size:11px;font-weight:700;transition:.2s}
+    .filter.active,.filter:hover{background:var(--coffee);border-color:var(--coffee);color:var(--cream)}
+    .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .product{background:var(--white);border:1px solid rgba(74,48,37,.08);border-radius:20px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+    .product:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .product-image{height:190px;overflow:hidden;background:#f8f4ee;position:relative}
+    .product-image.image-unavailable:after{content:"☕  Coffee Space";position:absolute;inset:0;display:grid;place-items:center;color:#9a795b;font:600 19px "Playfair Display",serif;background:radial-gradient(circle at 50% 42%,#ffffff 0,#f3ece2 78%)}
+    .product-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .product:hover .product-image img{transform:scale(1.06)}
+    .product-tag{position:absolute;top:12px;left:12px;background:rgba(251,248,242,.92);padding:6px 9px;border-radius:999px;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--coffee)}
+    .product-info{padding:16px}
+    .product-info h3{font:600 19px "Playfair Display",serif;margin:0 0 7px;color:var(--coffee)}
+    .product-info p{font-size:11px;line-height:1.55;color:var(--muted);min-height:35px;margin-bottom:14px}
+    .product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .price{font-size:14px;font-weight:700;color:var(--espresso)}
+    .add-button{width:34px;height:34px;border:0;border-radius:50%;background:var(--latte);color:var(--coffee);font-size:20px;line-height:1;transition:.2s}
+    .add-button:hover{background:var(--coffee);color:white}
+    .menu-footnote{font-size:10px;color:#968477;margin-top:22px}
+    .feature-band{padding:80px 0}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .feature{padding:28px;border:1px solid var(--line);border-radius:20px;background:rgba(255,253,249,.38)}
+    .feature-icon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#f5eee5;color:#80634d;font-size:19px;margin-bottom:20px}
+    .feature h3{font:600 21px "Playfair Display",serif;color:var(--coffee);margin-bottom:9px}
+    .feature p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+    .gallery-section{padding:78px 0;background:#faf7f2}
+    .gallery-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:190px 190px;gap:13px;margin-top:28px}
+    .gallery-grid img{width:100%;height:100%;object-fit:cover;border-radius:17px}
+    .gallery-grid img:first-child{grid-row:span 2}
+    .gallery-grid .image-unavailable,.intro-image.image-unavailable{min-height:180px;border-radius:17px;background:radial-gradient(circle at 50% 42%,#fff 0,#f2eadf 80%);display:grid;place-items:center;position:relative}
+    .gallery-grid .image-unavailable:after,.intro-image.image-unavailable:after{content:"Coffee Space · Coffee & Moments";color:#9a795b;font:600 17px "Playfair Display",serif;text-align:center;padding:20px}
+    .visit{padding:85px 0}
+    .visit-card{background:#80634d;color:#fffefa;border-radius:28px;padding:52px;display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
+    .visit-card h2{color:#fffaf2}
+    .visit-card p{color:#cbb9a8;line-height:1.8;font-size:13px}
+    .visit-details{border-left:1px solid rgba(255,255,255,.18);padding-left:30px}
+    .detail{margin:14px 0}.detail strong{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#c59c78;margin-bottom:6px}.detail span{font-size:13px;color:#f4e9dc}
+    footer{padding:45px 0 25px;background:#faf7f2}
+    .footer-top{display:flex;justify-content:space-between;gap:25px;align-items:start;padding-bottom:35px;border-bottom:1px solid var(--line)}
+    .footer-links{display:flex;gap:22px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+    .footer-bottom{display:flex;justify-content:space-between;gap:20px;padding-top:20px;font-size:10px;color:#978679}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#80634d;color:white;border-radius:999px;padding:12px 18px;font-size:12px;z-index:50;transition:.25s;box-shadow:var(--shadow)}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .cart-panel{position:fixed;right:18px;bottom:18px;z-index:40;background:var(--cream);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:18px;padding:14px 18px;display:none;max-width:280px;font-size:12px;color:var(--coffee)}
+    .cart-panel.show{display:block}
+    @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:900px){.nav-links{gap:14px}.product-grid{grid-template-columns:repeat(2,1fr)}.hero-card{min-height:490px}.intro{gap:30px}.visit-card{padding:36px}}
+    @media(max-width:650px){
+      .container{width:min(100% - 28px,1180px)}.announcement{font-size:9px}
+      .nav{height:70px}.nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:var(--milk);padding:20px 24px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}
+      .nav-links.open{display:flex}.menu-toggle{display:inline-flex;padding:10px 12px}.cart-button{padding:10px 12px}.cart-label{display:none}
+      .hero{padding:18px 0 48px}.hero-card{min-height:560px;background-position:58% center;border-radius:23px}.hero-card:before{background:linear-gradient(0deg,rgba(35,23,18,.8),rgba(35,23,18,.12) 100%)}
+      .hero-content{padding:250px 25px 40px}.hero-note{display:none}.hero-content p{font-size:13px}
+      .intro{grid-template-columns:1fr;padding-bottom:55px}.intro-image{height:270px;order:2}
+      .menu-section,.gallery-section{padding:58px 0}.section-head{display:block}.section-head p{margin-top:12px}
+      .product-grid{gap:11px}.product-image{height:145px}.product-info{padding:12px}.product-info h3{font-size:17px}.product-info p{font-size:10px;min-height:48px}
+      .feature-band,.visit{padding:55px 0}.feature-grid{grid-template-columns:1fr}.feature{padding:22px}
+      .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:170px 130px}.gallery-grid img:first-child{grid-row:span 2}
+    .gallery-grid .image-unavailable,.intro-image.image-unavailable{min-height:180px;border-radius:17px;background:radial-gradient(circle at 50% 42%,#fff 0,#f2eadf 80%);display:grid;place-items:center;position:relative}
+    .gallery-grid .image-unavailable:after,.intro-image.image-unavailable:after{content:"Coffee Space · Coffee & Moments";color:#9a795b;font:600 17px "Playfair Display",serif;text-align:center;padding:20px}
+      .visit-card{grid-template-columns:1fr;padding:28px 23px}.visit-details{border-left:0;border-top:1px solid rgba(255,255,255,.18);padding:20px 0 0}
+      .footer-top,.footer-bottom{flex-direction:column}.footer-links{gap:14px}
+    }
+    @media(max-width:380px){.product-grid{grid-template-columns:1fr}.product-image{height:210px}.brand-name{font-size:17px}}
+  </style>
+</head>
+<body>
+  <div class="announcement" data-i18n="announcement">Hər fincanda bir az xoşbəxtlik · Baku</div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Coffee Space Baku home">
+        <span class="brand-mark">C</span>
+        <span class="brand-name">Coffee Space<small>BAKU · COFFEE & MORE</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" data-i18n="navHome">Ana səhifə</a>
+        <a href="#menu" data-i18n="navMenu">Menyu</a>
+        <a href="#about" data-i18n="navAbout">Haqqımızda</a>
+        <a href="#gallery" data-i18n="navGallery">Qalereya</a>
+        <a href="#contact" data-i18n="navContact">Əlaqə</a>
+      </nav>
+      <div class="nav-actions">
+        <select class="lang-select" id="language" aria-label="Select language">
+          <option value="az">AZ</option><option value="ru">RU</option><option value="en">EN</option>
+        </select>
+        <button class="cart-button" id="cartButton"><span class="cart-label" data-i18n="cart">Səbət</span><span class="cart-count" id="cartCount">0</span></button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-card">
+        <div class="hero-content">
+          <div class="eyebrow" data-i18n="heroEyebrow">Your daily coffee moment</div>
+          <h1 data-i18n="heroTitle">Xoş gəlmisiniz!</h1>
+          <p data-i18n="heroText">Gününüzə sevdiyiniz qəhvənin ətri, isti atmosfer və kiçik xoşbəxt anlarla başlayın.</p>
+          <div class="hero-buttons">
+            <a class="button button-light" href="#menu" data-i18n="viewMenu">Menyunu kəşf et</a>
+            <a class="button button-outline" href="#about" data-i18n="ourStory">Bizim hekayəmiz</a>
+          </div>
+        </div>
+        <div class="hero-note">Coffee · Community · Moments</div>
+      </div>
+    </section>
+
+    <section class="intro container" id="about">
+      <div class="intro-image"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1100&q=85" alt="Coffee being prepared"></div>
+      <div class="intro-copy">
+        <div class="section-kicker" data-i18n="aboutKicker">A little space for you</div>
+        <h2 data-i18n="aboutTitle">Qəhvədən daha artığı.</h2>
+        <p data-i18n="aboutText">Coffee Space Baku — sevdiyiniz içkilərdən zövq almaq, dostlarla görüşmək və günün ritmində özünüzə kiçik fasilə vermək üçün rahat bir məkan konseptidir.</p>
+        <a class="text-link" href="#contact"><span data-i18n="findUs">Bizi tapın</span> <span>↗</span></a>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="section-kicker" data-i18n="menuKicker">Made for your mood</div><h2 data-i18n="menuTitle">Menyumuz</h2></div>
+          <p class="section-copy" data-i18n="menuText">Klassik qəhvələrdən təravətləndirici soyuq içkilərə və sevimli desertlərə qədər — seçiminizi edin.</p>
+        </div>
+        <div class="filters" id="filters"></div>
+        <div class="product-grid" id="products"></div>
+        <p class="menu-footnote" data-i18n="demoNote">Nümunə menyu: məhsullar və qiymətlər nümayiş məqsədi daşıyır, real menyu ilə təsdiqlənməyib.</p>
+      </div>
+    </section>
+
+    <section class="feature-band container">
+      <div class="feature-grid">
+        <article class="feature"><div class="feature-icon">☕</div><h3 data-i18n="feature1Title">Seçilmiş qəhvə</h3><p data-i18n="feature1Text">Hər fincanda balanslı dad və xoş ətir üçün hazırlanmış qəhvə konsepti.</p></article>
+        <article class="feature"><div class="feature-icon">♡</div><h3 data-i18n="feature2Title">Rahat atmosfer</h3><p data-i18n="feature2Text">Görüşlər, söhbətlər və özünüzə ayırdığınız sakit anlar üçün.</p></article>
+        <article class="feature"><div class="feature-icon">✦</div><h3 data-i18n="feature3Title">Şirin fasilə</h3><p data-i18n="feature3Text">Qəhvənizi tamamlayan desertlər və gündəlik kiçik zövqlər.</p></article>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-kicker" data-i18n="galleryKicker">A taste of our space</div>
+        <h2 data-i18n="galleryTitle">Atmosferimiz</h2>
+        <p class="section-copy" data-i18n="galleryText">Qəhvə, rahatlıq və xoş anlar üçün ilham.</p>
+        <div class="gallery-grid">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=85" alt="Coffee shop atmosphere">
+          <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=700&q=85" alt="Cafe interior">
+          <img src="https://images.unsplash.com/photo-1493857671505-72967e2e2760?auto=format&fit=crop&w=700&q=85" alt="Coffee and cafe table">
+        </div>
+      </div>
+    </section>
+
+    <section class="visit container" id="contact">
+      <div class="visit-card">
+        <div>
+          <div class="section-kicker" data-i18n="visitKicker">Come say hello</div>
+          <h2 data-i18n="visitTitle">Növbəti qəhvə fasiləniz bizi gözləyir.</h2>
+          <p data-i18n="visitText">Bizi ziyarət edin, sevdiyiniz içkini seçin və Coffee Space atmosferindən zövq alın.</p>
+          <a class="button button-light" href="https://www.instagram.com/coffeespacebaku/" target="_blank" rel="noopener" data-i18n="instagram">Instagram-da bizi izləyin</a>
+        </div>
+        <div class="visit-details">
+          <div class="detail"><strong data-i18n="addressLabel">Ünvan</strong><span>17 Hüseyn Cavid Prospekti, Bakı</span></div>
+          <div class="detail"><strong data-i18n="phoneLabel">Telefon</strong><span>+994 50 838 00 13</span></div>
+          <div class="detail"><strong data-i18n="hoursLabel">İş saatları</strong><span data-i18n="hoursValue">Dəqiqləşdirilməlidir</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="#home"><span class="brand-mark">C</span><span class="brand-name">Coffee Space<small>BAKU · COFFEE & MORE</small></span></a>
+        <div class="footer-links"><a href="#menu" data-i18n="navMenu">Menyu</a><a href="#about" data-i18n="navAbout">Haqqımızda</a><a href="#gallery" data-i18n="navGallery">Qalereya</a><a href="#contact" data-i18n="navContact">Əlaqə</a><a href="https://www.instagram.com/coffeespacebaku/" target="_blank" rel="noopener">Instagram</a></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> Coffee Space Baku</span><span data-i18n="concept">Demo website concept · Not an official business website</span></div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="cart-panel" id="cartPanel" aria-live="polite"></div>
+
+  <script>
+    const translations = {
+      az:{
+        announcement:"Hər fincanda bir az xoşbəxtlik · Baku",navHome:"Ana səhifə",navMenu:"Menyu",navAbout:"Haqqımızda",navGallery:"Qalereya",navContact:"Əlaqə",cart:"Səbət",
+        heroEyebrow:"Your daily coffee moment",heroTitle:"Xoş gəlmisiniz!",heroText:"Gününüzə sevdiyiniz qəhvənin ətri, isti atmosfer və kiçik xoşbəxt anlarla başlayın.",viewMenu:"Menyunu kəşf et",ourStory:"Bizim hekayəmiz",
+        aboutKicker:"A little space for you",aboutTitle:"Qəhvədən daha artığı.",aboutText:"Coffee Space Baku — sevdiyiniz içkilərdən zövq almaq, dostlarla görüşmək və günün ritmində özünüzə kiçik fasilə vermək üçün rahat bir məkan konseptidir.",findUs:"Bizi tapın",
+        menuKicker:"Made for your mood",menuTitle:"Menyumuz",menuText:"Klassik qəhvələrdən təravətləndirici soyuq içkilərə və sevimli desertlərə qədər — seçiminizi edin.",demoNote:"Nümunə menyu: məhsullar və qiymətlər nümayiş məqsədi daşıyır, real menyu ilə təsdiqlənməyib.",
+        feature1Title:"Seçilmiş qəhvə",feature1Text:"Hər fincanda balanslı dad və xoş ətir üçün hazırlanmış qəhvə konsepti.",feature2Title:"Rahat atmosfer",feature2Text:"Görüşlər, söhbətlər və özünüzə ayırdığınız sakit anlar üçün.",feature3Title:"Şirin fasilə",feature3Text:"Qəhvənizi tamamlayan desertlər və gündəlik kiçik zövqlər.",
+        galleryKicker:"A taste of our space",galleryTitle:"Atmosferimiz",galleryText:"Qəhvə, rahatlıq və xoş anlar üçün ilham.",visitKicker:"Come say hello",visitTitle:"Növbəti qəhvə fasiləniz bizi gözləyir.",visitText:"Bizi ziyarət edin, sevdiyiniz içkini seçin və Coffee Space atmosferindən zövq alın.",instagram:"Instagram-da bizi izləyin",
+        addressLabel:"Ünvan",phoneLabel:"Telefon",hoursLabel:"İş saatları",hoursValue:"Dəqiqləşdirilməlidir",concept:"Demo sayt konsepti · Rəsmi biznes saytı deyil",
+        categories:{all:"Hamısı",hot:"İsti içkilər",cold:"Soyuq içkilər",dessert:"Desertlər",food:"Yeməklər"},
+        add:"Səbətə əlavə et",added:"Səbətə əlavə edildi",cartEmpty:"Səbətiniz boşdur.",cartItems:"Səbətdəki məhsullar",currency:"₼"
+      },
+      ru:{
+        announcement:"Немного счастья в каждой чашке · Баку",navHome:"Главная",navMenu:"Меню",navAbout:"О нас",navGallery:"Галерея",navContact:"Контакты",cart:"Корзина",
+        heroEyebrow:"Your daily coffee moment",heroTitle:"Добро пожаловать!",heroText:"Начните день с аромата любимого кофе, тёплой атмосферы и маленьких приятных моментов.",viewMenu:"Открыть меню",ourStory:"Наша история",
+        aboutKicker:"A little space for you",aboutTitle:"Больше, чем кофе.",aboutText:"Coffee Space Baku — концепция уютного места, где можно насладиться любимыми напитками, встретиться с друзьями и сделать небольшую паузу в ритме дня.",findUs:"Найти нас",
+        menuKicker:"Made for your mood",menuTitle:"Наше меню",menuText:"От классического кофе до освежающих холодных напитков и любимых десертов — выбирайте своё.",demoNote:"Демонстрационное меню: товары и цены приведены для примера и не подтверждены как реальные.",
+        feature1Title:"Отборный кофе",feature1Text:"Кофейная концепция с акцентом на сбалансированный вкус и аромат.",feature2Title:"Уютная атмосфера",feature2Text:"Для встреч, разговоров и спокойных минут для себя.",feature3Title:"Сладкая пауза",feature3Text:"Десерты к кофе и маленькие удовольствия на каждый день.",
+        galleryKicker:"A taste of our space",galleryTitle:"Наша атмосфера",galleryText:"Вдохновение для кофе, уюта и приятных моментов.",visitKicker:"Come say hello",visitTitle:"Ваша следующая кофейная пауза ждёт вас.",visitText:"Загляните к нам, выберите любимый напиток и насладитесь атмосферой Coffee Space.",instagram:"Мы в Instagram",
+        addressLabel:"Адрес",phoneLabel:"Телефон",hoursLabel:"Часы работы",hoursValue:"Требует уточнения",concept:"Демонстрационный концепт сайта · Не официальный сайт компании",
+        categories:{all:"Всё меню",hot:"Горячие напитки",cold:"Холодные напитки",dessert:"Десерты",food:"Еда"},
+        add:"Добавить",added:"Добавлено в корзину",cartEmpty:"Корзина пуста.",cartItems:"Товары в корзине",currency:"₼"
+      },
+      en:{
+        announcement:"A little happiness in every cup · Baku",navHome:"Home",navMenu:"Menu",navAbout:"About",navGallery:"Gallery",navContact:"Contact",cart:"Basket",
+        heroEyebrow:"Your daily coffee moment",heroTitle:"Welcome!",heroText:"Start your day with the aroma of your favorite coffee, a warm atmosphere and little moments of joy.",viewMenu:"Explore menu",ourStory:"Our story",
+        aboutKicker:"A little space for you",aboutTitle:"More than coffee.",aboutText:"Coffee Space Baku is a cozy-place concept for enjoying your favorite drinks, meeting friends and taking a little pause in the rhythm of the day.",findUs:"Find us",
+        menuKicker:"Made for your mood",menuTitle:"Our menu",menuText:"From classic coffees to refreshing cold drinks and favorite desserts — find your new favorite.",demoNote:"Sample menu: products and prices are for demonstration and have not been verified as the real menu.",
+        feature1Title:"Selected coffee",feature1Text:"A coffee concept focused on balanced flavor and a beautiful aroma in every cup.",feature2Title:"Cozy atmosphere",feature2Text:"A place for meetups, conversations and a quiet moment for yourself.",feature3Title:"A sweet break",feature3Text:"Desserts to pair with your coffee and little everyday treats.",
+        galleryKicker:"A taste of our space",galleryTitle:"Our atmosphere",galleryText:"A little inspiration for coffee, comfort and good moments.",visitKicker:"Come say hello",visitTitle:"Your next coffee break is waiting.",visitText:"Visit us, choose your favorite drink and enjoy the Coffee Space atmosphere.",instagram:"Follow us on Instagram",
+        addressLabel:"Address",phoneLabel:"Phone",hoursLabel:"Opening hours",hoursValue:"To be confirmed",concept:"Demo website concept · Not an official business website",
+        categories:{all:"All",hot:"Hot drinks",cold:"Cold drinks",dessert:"Desserts",food:"Food"},
+        add:"Add",added:"Added to basket",cartEmpty:"Your basket is empty.",cartItems:"Items in your basket",currency:"₼"
+      }
+    };
+
+    const products = [
+      {id:1,cat:"hot",name:{az:"Kapuçino",ru:"Капучино",en:"Cappuccino"},desc:{az:"Espresso və ipək kimi süd köpüyü.",ru:"Эспрессо и нежная молочная пена.",en:"Espresso with silky milk foam."},price:6.5,img:"https://images.unsplash.com/photo-1534778101976-62844982c213?auto=format&fit=crop&w=700&q=85",tag:"Classic"},
+      {id:2,cat:"hot",name:{az:"Latte",ru:"Латте",en:"Latte"},desc:{az:"Zərif espresso və isti süd.",ru:"Мягкий эспрессо и горячее молоко.",en:"Smooth espresso and steamed milk."},price:7,img:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=85",tag:"Popular"},
+      {id:3,cat:"hot",name:{az:"Americano",ru:"Американо",en:"Americano"},desc:{az:"Təmiz və balanslı qəhvə dadı.",ru:"Чистый и сбалансированный вкус кофе.",en:"A clean, balanced coffee taste."},price:5,img:"https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=85",tag:""},
+      {id:4,cat:"hot",name:{az:"Flat White",ru:"Флэт уайт",en:"Flat White"},desc:{az:"İki espresso və məxməri süd.",ru:"Двойной эспрессо и бархатистое молоко.",en:"Double espresso and velvety milk."},price:7.5,img:"https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=700&q=85",tag:""},
+      {id:5,cat:"cold",name:{az:"Buzlu Latte",ru:"Айс-латте",en:"Iced Latte"},desc:{az:"Espresso, süd və buzun təravətli birliyi.",ru:"Освежающее сочетание эспрессо, молока и льда.",en:"A refreshing blend of espresso, milk and ice."},price:8,img:"https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=700&q=85",tag:"Popular"},
+      {id:6,cat:"cold",name:{az:"Cold Brew",ru:"Колд брю",en:"Cold Brew"},desc:{az:"Soyuq dəmlənmiş, yumşaq dadlı qəhvə.",ru:"Мягкий кофе холодного заваривания.",en:"Smooth coffee brewed slowly in cold water."},price:8.5,img:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=85",tag:""},
+      {id:7,cat:"cold",name:{az:"Mango Iced Tea",ru:"Манговый айс-ти",en:"Mango Iced Tea"},desc:{az:"Mango dadı ilə meyvəli soyuq çay.",ru:"Фруктовый холодный чай со вкусом манго.",en:"Fruity iced tea with a mango twist."},price:7,img:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=85",tag:""},
+      {id:8,cat:"dessert",name:{az:"San Sebastian",ru:"Сан-Себастьян",en:"San Sebastian"},desc:{az:"Kremli teksturalı məşhur pendirli desert.",ru:"Знаменитый сливочный чизкейк.",en:"Famous creamy Basque-style cheesecake."},price:10,img:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85",tag:""},
+      {id:9,cat:"dessert",name:{az:"Tiramisu",ru:"Тирамису",en:"Tiramisu"},desc:{az:"Qəhvə notları ilə italyan deserti.",ru:"Итальянский десерт с кофейными нотами.",en:"Italian dessert with delicate coffee notes."},price:9,img:"https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=700&q=85",tag:"Popular"},
+      {id:10,cat:"dessert",name:{az:"Kruassan",ru:"Круассан",en:"Croissant"},desc:{az:"Kərə yağlı, qat-qat xırtıldayan xəmir.",ru:"Слоёная выпечка с нежным сливочным вкусом.",en:"Flaky pastry with a buttery finish."},price:5.5,img:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=85",tag:""},
+      {id:11,cat:"food",name:{az:"Toyuq sendviçi",ru:"Сэндвич с курицей",en:"Chicken Sandwich"},desc:{az:"Toyuq, təzə tərəvəzlər və xüsusi sous.",ru:"Курица, свежие овощи и фирменный соус.",en:"Chicken, fresh vegetables and house sauce."},price:11,img:"https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=85",tag:""},
+      {id:12,cat:"food",name:{az:"Avokado tost",ru:"Тост с авокадо",en:"Avocado Toast"},desc:{az:"Qızardılmış çörək, avokado və göyərti.",ru:"Тост, авокадо и свежая зелень.",en:"Toasted bread, avocado and fresh greens."},price:12,img:"https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=700&q=85",tag:""}
+    ];
+
+    let language="az", activeCategory="all", basket=[];
+    const $=(selector)=>document.querySelector(selector);
+    function t(key){return translations[language][key] || key}
+    function renderText(){
+      document.documentElement.lang=language;
+      document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(translations[language][key])el.textContent=translations[language][key]});
+      renderFilters();renderProducts();renderBasket();
+    }
+    function renderFilters(){
+      const categories=["all","hot","cold","dessert","food"];
+      $("#filters").innerHTML=categories.map(cat=>`<button class="filter ${activeCategory===cat?"active":""}" data-cat="${cat}">${translations[language].categories[cat]}</button>`).join("");
+      document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{activeCategory=btn.dataset.cat;renderFilters();renderProducts()}));
+    }
+    function renderProducts(){
+      const visible=activeCategory==="all"?products:products.filter(p=>p.cat===activeCategory);
+      $("#products").innerHTML=visible.map(p=>`<article class="product">
+        <div class="product-image"><img loading="lazy" src="${p.img}" alt="${p.name[language]}">${p.tag?`<span class="product-tag">${p.tag}</span>`:""}</div>
+        <div class="product-info"><h3>${p.name[language]}</h3><p>${p.desc[language]}</p>
+          <div class="product-bottom"><span class="price">${p.price.toFixed(2)} ${translations[language].currency}</span><button class="add-button" data-add="${p.id}" aria-label="${translations[language].add} ${p.name[language]}">+</button></div>
+        </div></article>`).join("");
+      document.querySelectorAll("#products img, .gallery-grid img, .intro-image img").forEach(img=>img.addEventListener("error",()=>{img.style.display="none";img.parentElement.classList.add("image-unavailable");}, {once:true}));
+      document.querySelectorAll("[data-add]").forEach(btn=>btn.addEventListener("click",()=>addToBasket(Number(btn.dataset.add))));
+    }
+    function addToBasket(id){const product=products.find(p=>p.id===id);basket.push(product);$("#cartCount").textContent=basket.length;showToast(`${product.name[language]} · ${t("added")}`);renderBasket()}
+    function renderBasket(){
+      $("#cartCount").textContent=basket.length;
+      const panel=$("#cartPanel");
+      if(!basket.length){panel.textContent=t("cartEmpty");return}
+      const total=basket.reduce((sum,p)=>sum+p.price,0);
+      panel.textContent=`${t("cartItems")}: ${basket.length} · ${total.toFixed(2)} ${translations[language].currency}`;
+    }
+    function showToast(message){const toast=$("#toast");toast.textContent=message;toast.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>toast.classList.remove("show"),2200)}
+    $("#language").addEventListener("change",e=>{language=e.target.value;renderText()});
+    $("#cartButton").addEventListener("click",()=>$("#cartPanel").classList.toggle("show"));
+    $("#menuToggle").addEventListener("click",()=>$("#navLinks").classList.toggle("open"));
+    document.querySelectorAll("#navLinks a").forEach(a=>a.addEventListener("click",()=>$("#navLinks").classList.remove("open")));
+    $("#year").textContent=new Date().getFullYear();
+    renderText();
+  </script>
+</body>
+</html>
